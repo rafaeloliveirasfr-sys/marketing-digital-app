@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AppMarketing - Trabalhe com Marketing Digital</title>
+  <meta name="description" content="Transforme seu celular em uma ferramenta de renda com nosso app de marketing digital. VSL no topo, treinamentos, ferramentas e suporte." />
+  <style>
+    :root{--accent:#0b84ff;--dark:#0b2540;--muted:#6b7280;--bg:#f7fafc;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:var(--dark); -webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .logo{font-weight:700;color:var(--accent);font-size:18px}
+    nav a{margin-left:16px;color:var(--dark);text-decoration:none;font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .vsl{background:#000;border-radius:10px;overflow:hidden;min-height:260px;display:flex;align-items:center;justify-content:center}
+    .vsl iframe{width:100%;height:100%;min-height:260px;border:0}
+
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(11,16,29,0.06);padding:20px}
+    h1{font-size:28px;margin:0 0 10px}
+    p.lead{color:var(--muted);margin:0 0 16px}
+
+    .price-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+    .price{font-weight:800;font-size:28px;color:var(--accent)}
+    .price small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+
+    .btn{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn-secondary{background:transparent;border:2px solid var(--accent);color:var(--accent);padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .feature b{display:block}
+
+    .badge{display:inline-block;background:rgba(11,132,255,0.09);color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:700;margin-bottom:10px}
+
+    section.bonuses{margin-top:22px}
+    .bonuses-list{display:flex;flex-direction:column;gap:8px}
+
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .testimonial{padding:16px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 4px 14px rgba(11,16,29,0.04)}
+
+    .faq{margin-top:26px}
+    .faq-item{margin-bottom:12px}
+
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px;padding:16px}
+
+    /* responsive */
+    @media (max-width:940px){.hero{grid-template-columns:1fr} .testimonials{grid-template-columns:repeat(1,1fr)} .features{grid-template-columns:1fr} }
+
+    /* small admin controls */
+    .admin{margin-top:12px;display:flex;gap:8px;align-items:center}
+    .admin input[type=text]{padding:8px;border-radius:8px;border:1px solid #e6e9ef}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">AppMarketing<span style="color:var(--dark);font-weight:500"> Pro</span></div>
+      <nav>
+        <a href="#features">Recursos</a>
+        <a href="#bonuses">Bônus</a>
+        <a href="#testimonials">Depoimentos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <!-- HERO / VSL + CTA -->
+    <div class="hero">
+      <div>
+        <div class="vsl card" id="vslContainer">
+          <!-- Substitua o iframe abaixo pelo link da sua VSL (YouTube, Vimeo ou arquivo hospedado) -->
+          <iframe id="vslFrame" src="https://www.youtube.com/embed/VIDEO_ID?rel=0&autoplay=0&modestbranding=1" title="VSL" allowfullscreen></iframe>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <span class="badge">Vagas limitadas</span>
+          <h1>Transforme seu celular em uma máquina de renda com marketing digital</h1>
+          <p class="lead">Aprenda passo a passo, com ferramentas prontas, roteiros e suporte — mesmo começando do zero. Resultados práticos em semanas com estratégias atualizadas para 2025.</p>
+
+          <div class="price-row">
+            <div>
+              <div class="price" id="displayPrice">R$ <span id="priceValue">97</span></div>
+              <small>Pagamento único — Acesso vitalício + atualizações</small>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button class="btn" id="buyBtn">QUERO COMEÇAR AGORA</button>
+              <button class="btn-secondary" id="trialBtn">VER DEMONSTRAÇÃO</button>
+            </div>
+          </div>
+
+          <div class="admin" style="margin-top:10px">
+            <label style="font-size:13px;color:var(--muted);">Editar preço:</label>
+            <input type="text" id="priceInput" value="97" aria-label="Preço" />
+            <button class="btn-secondary" id="setPriceBtn">Atualizar</button>
+          </div>
+
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px">O que você recebe</h3>
+          <div class="features">
+            <div class="feature"><div>🎯</div><div><b>Trilhas práticas</b><span style="display:block;color:var(--muted)">Aulas curtas para aplicar hoje</span></div></div>
+            <div class="feature"><div>⚙️</div><div><b>Ferramentas prontas</b><span style="display:block;color:var(--muted)">Modelos de posts, scripts e copies</span></div></div>
+            <div class="feature"><div>💬</div><div><b>Comunidade ativa</b><span style="display:block;color:var(--muted)">Suporte e grupo para dúvidas</span></div></div>
+            <div class="feature"><div>📈</div><div><b>Área de progresso</b><span style="display:block;color:var(--muted)">Acompanhe seu crescimento</span></div></div>
+          </div>
+
+          <div style="margin-top:14px">
+            <strong>Garantia:</strong>
+            <p style="margin:6px 0 0;color:var(--muted)">7 dias de garantia — se não gostar, devolvemos seu dinheiro.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px">Pronto para começar?</h4>
+          <p style="margin:0 0 12px;color:var(--muted)">Clique em "QUERO COMEÇAR AGORA" e você será redirecionado para o checkout (integrações disponíveis: PagSeguro, MercadoPago, Stripe).</p>
+          <button class="btn" style="width:100%" id="buyBtn2">QUERO COMEÇAR AGORA</button>
+        </div>
+      </aside>
+    </div>
+
+    <section id="features" class="card" style="margin-top:20px">
+      <h3>Por que nosso app funciona</h3>
+      <p class="lead">O método foca em execução: simplificamos as etapas e entregamos templates prontos para você publicar e vender — sem enrolação.</p>
+      <ul>
+        <li>Roteiros prontos para vídeos e lives</li>
+        <li>Matriz de conteúdos para 30 dias</li>
+        <li>Guia de anúncios orgânicos e com baixo investimento</li>
+        <li>Suporte prático e comunidade para corrigir seus primeiros resultados</li>
+      </ul>
+    </section>
+
+    <section id="bonuses" class="card bonuses">
+      <h3>Bônus (por tempo limitado)</h3>
+      <div class="bonuses-list">
+        <div>• Pacote de 200 posts prontos</div>
+        <div>• Modelos de copy de alta conversão</div>
+        <div>• Mini-treinamento "Zero a Primeiros R$ 500"</div>
+        <div>• Cheat sheet de hashtags e engajamento</div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <div class="testimonial card">
+        <strong>João, 24</strong>
+        <p style="margin:8px 0 0;color:var(--muted)">"Consegui minha primeira venda em 10 dias usando os roteiros prontos. App muito prático."</p>
+      </div>
+      <div class="testimonial card">
+        <strong>Mariana, 29</strong>
+        <p style="margin:8px 0 0;color:var(--muted)">"Os templates me economizaram horas. Recomendo para quem começa do zero."</p>
+      </div>
+      <div class="testimonial card">
+        <strong>Lucas, 21</strong>
+        <p style="margin:8px 0 0;color:var(--muted)">"A evolução é real — já vejo mais engajamento e vendas diretas."</p>
+      </div>
+    </section>
+
+    <section id="faq" class="card faq">
+      <h3>Perguntas frequentes</h3>
+      <div class="faq-item"><b>Preciso ter experiência?</b><div style="color:var(--muted)">Não — o app guia desde o básico até estratégias avançadas.</div></div>
+      <div class="faq-item"><b>Funciona sem gastar com anúncios?</b><div style="color:var(--muted)">Sim. Ensina opções orgânicas e também táticas pagas.</div></div>
+      <div class="faq-item"><b>Quais formas de pagamento?</b><div style="color:var(--muted)">Aceitamos gateways populares. Você pode integrar seu checkout.</div></div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> AppMarketing Pro — Todos os direitos reservados. • <a href="#" style="color:var(--muted);text-decoration:underline">Política de privacidade</a>
+    </footer>
+  </div>
+
+  <script>
+    // small interactive behaviors
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function updateDisplayedPrice(v){
+      document.getElementById('priceValue').textContent = v;
+    }
+
+    document.getElementById('setPriceBtn').addEventListener('click', function(){
+      var v = document.getElementById('priceInput').value.replace(/[^0-9,\.]/g,'');
+      if(!v) v = '0';
+      v = v.replace(',', '.');
+      // keep only two decimals if provided
+      var num = parseFloat(v);
+      if(isNaN(num)) num = 0;
+      var display = (Math.round(num*100)/100).toString().replace('.', ',');
+      updateDisplayedPrice(display);
+      alert('Preço atualizado: R$ ' + display);
+    });
+
+    // Buttons (exemplo simples) — substitua por integração real de checkout
+    function handleBuy(){
+      var price = document.getElementById('priceValue').textContent;
+      // exemplo: redireciona para um checkout (substitua URL)
+      window.location.href = 'https://seu-checkout-aqui.com/checkout?price=' + encodeURIComponent(price);
+    }
+    document.getElementById('buyBtn').addEventListener('click', handleBuy);
+    document.getElementById('buyBtn2').addEventListener('click', handleBuy);
+
+    document.getElementById('trialBtn').addEventListener('click', function(){
+      // exemplo: rolar até demonstração (ou abrir modal)
+      alert('Abra a demonstração da VSL ou conteúdo gratuito — personalizar ação.');
+    });
+
+    // Função utilitária para trocar a VSL rapidamente (p.ex. URL do YouTube)
+    function setVSL(youtubeIdOrUrl){
+      var iframe = document.getElementById('vslFrame');
+      if(!youtubeIdOrUrl) return;
+      // se for ID simples, monta a URL. Se for URL completa, usa direto.
+      if(youtubeIdOrUrl.indexOf('http') === -1){
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(youtubeIdOrUrl) + '?rel=0&modestbranding=1';
+      } else {
+        iframe.src = youtubeIdOrUrl;
+      }
+    }
+    // Exemplo: setVSL('NPEXAMPLE');
+  </script>
+</body>
+</html>
